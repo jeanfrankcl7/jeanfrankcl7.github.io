@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Kiki</title>
+<meta name="claude:search" content="Una tarjeta de cumpleaños digital por los 18 años. Se abre como un sobre sellado y muestra una foto especial, una carta, una vela para pedir un deseo y un pequeño reproductor de música. Diseño elegante en tonos morados con detalles finos de gatitos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: tierna, íntima y elegante; pocas palabras, mucho aire.
+IDEA: una carta de papelería fina, sellada con lacre, que se abre en una noche morada.
+PICTURE: el sobre con sello de gatito; luego la foto del baile como pieza central enmarcada.
+COLOUR and TYPE: ciruela profunda, lila y bruma lavanda con un hilo champán; Pinyon Script para su nombre, Cormorant para títulos, Jost ligero para texto.
+LAYOUT: una sola columna centrada, bandas a todo lo ancho que alternan noche y bruma.
+*/
+:root{color-scheme:light;--plum:#22112d;--plum2:#341a45;--violet:#7a4fb0;--lilac:#c7b0e6;--mist:#f5f0fa;--paper:#fdfbff;--ink:#2a1836;--soft:#6c5a7a;--gold:#d8c3a0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mist);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden;height:100vh}
+.band{padding:clamp(56px,9vw,120px) max(6vw,20px)}
+.wrap{max-width:720px;margin:0 auto;text-align:center}
+.night{background:var(--plum);color:#efe6f7}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+h2{font:400 clamp(32px,5vw,46px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.kicker{font:italic 400 19px/1.4 "Cormorant Garamond",serif;color:var(--soft);margin:0}
+.night .kicker{color:var(--lilac)}
+.rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto;color:var(--gold);max-width:260px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+.rule svg{width:18px;height:18px;fill:currentColor}
+
+/* Sobre de entrada */
+#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 40%,var(--plum2),var(--plum) 70%);display:grid;place-items:center;padding:24px;transition:opacity 1.2s ease,visibility 1.2s}
+#intro.gone{opacity:0;visibility:hidden}
+.intro-in{text-align:center;color:#efe6f7}
+.intro-in .to{font-size:clamp(46px,11vw,72px);line-height:1;margin:0 0 6px;color:#f3eafb}
+.intro-in .sub{font:italic 400 18px "Cormorant Garamond",serif;color:var(--lilac);margin:0 0 34px}
+.env{position:relative;width:min(320px,80vw);aspect-ratio:3/2;margin:0 auto;cursor:pointer;border:0;padding:0;background:none;perspective:900px;display:block}
+.env:focus-visible{outline:2px solid var(--lilac);outline-offset:10px;border-radius:6px}
+.env .back{position:absolute;inset:0;z-index:1;background:linear-gradient(#a888cc,#bba0dc);border-radius:6px;box-shadow:0 30px 60px -20px #0009}
+.env .card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;z-index:2;box-shadow:0 -6px 18px -10px #4a2a6a55;background:var(--paper);border-radius:3px;display:grid;place-items:center;font-size:clamp(26px,7vw,34px);color:var(--violet)}
+.env .front{position:absolute;inset:0;z-index:3;border-radius:6px;background:linear-gradient(160deg,#ddcdee,#cdb7e6);box-shadow:inset 0 1px 0 #f3ecfa}
+.env .front svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#b393d6;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.env .front svg path{vector-effect:non-scaling-stroke}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(#d4c0ea,#c3a9e0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease,z-index 0s .4s;z-index:4}
+.env .seal{position:absolute;left:50%;top:62%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9c6fd0,#5b2f8c 70%);box-shadow:0 3px 8px #0006,inset 0 0 0 3px #ffffff22;display:grid;place-items:center;z-index:5;transition:opacity .4s}
+.env .seal svg{width:30px;fill:#e9dcf7}
+.env.open .flap{transform:rotateX(180deg);z-index:1;filter:brightness(.92)}
+.env.open .seal{opacity:0}
+.env.open .card{animation:pull 1.6s .55s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes pull{0%{transform:translateY(0);z-index:2}55%{transform:translateY(-82%);z-index:2}56%{transform:translateY(-82%);z-index:6}100%{transform:translateY(-18%) scale(1.12);z-index:6;box-shadow:0 24px 50px -18px #000a}}
+.intro-in .to,.intro-in .sub,.hint{transition:opacity .5s}
+.intro-in.opened .to,.intro-in.opened .sub,.intro-in.opened .hint{opacity:0;animation:none}
+.peek{position:absolute;left:50%;bottom:0;width:clamp(180px,48vw,260px);transform:translate(-50%,105%);animation:peek 1.4s 1s cubic-bezier(.3,1.3,.5,1) forwards;pointer-events:none;isolation:isolate}
+.peek::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-30%;height:120%;background:radial-gradient(ellipse at 50% 70%,#9b74c955,transparent 65%);z-index:-1}
+.peek img{display:block;width:100%;height:auto;animation:bob 3.5s 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes peek{to{transform:translate(-50%,0)}}
+@keyframes bob{50%{transform:translateY(5px) rotate(-1.5deg)}}
+#intro{padding-bottom:clamp(130px,26vw,170px);overflow:hidden}
+.hint{margin-top:30px;font-size:14px;letter-spacing:.04em;color:#bfa9da;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+
+/* Portada */
+.hero{min-height:92vh;display:grid;place-items:center;position:relative;overflow:hidden}
+.hero .name{font-size:clamp(64px,16vw,128px);line-height:1;margin:6px 0 0;color:#f5edfc;font-weight:400}
+.hero .feliz{font:400 clamp(20px,3vw,26px)/1.2 "Cormorant Garamond",serif;letter-spacing:.02em;color:var(--lilac);margin:0}
+.eighteen{font:400 clamp(120px,30vw,220px)/.9 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px var(--gold);margin:18px 0 4px;letter-spacing:-.02em}
+.date{font-size:15px;color:#bfa9da;letter-spacing:.12em}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#f1e6ff;opacity:.0;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.8}}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--lilac);font-size:13px;letter-spacing:.06em}
+.scroll-cue::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--lilac),transparent)}
+
+/* Foto */
+.frame{position:relative;margin:34px auto 0;max-width:440px;background:var(--paper);padding:16px 16px 64px;box-shadow:0 30px 60px -30px #4a2a6a66,0 0 0 1px #e4d8f0;transform:rotate(-1.2deg)}
+.frame .ph{aspect-ratio:3/4;background:linear-gradient(160deg,#e8ddf4,#d3c0ea);display:grid;place-items:center;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame .empty{color:var(--soft);font:italic 18px "Cormorant Garamond",serif;padding:20px}
+.frame figcaption{position:absolute;left:0;right:0;bottom:16px;font-size:30px;color:var(--violet);line-height:1}
+.frame .tape{position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:#c7b0e6aa;transform:rotate(2deg)}
+.cat-peek{position:absolute;right:-6px;bottom:52px;width:58px;transform:rotate(1.2deg)}
+.photo-note{max-width:520px;margin:40px auto 0;font:italic 400 clamp(20px,2.6vw,23px)/1.55 "Cormorant Garamond",serif;color:var(--ink)}
+
+.tw{display:grid}.tw>span{grid-area:1/1}.ghost{visibility:hidden}
+.typed.on::after{content:"";display:inline-block;width:1px;height:.9em;margin-left:3px;vertical-align:-.08em;background:var(--violet);animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#recuerdo .rv{opacity:0;transform:translateY(12px);transition:opacity 1s,transform 1s}
+#recuerdo .rv.in{opacity:1;transform:none}
+#frame{opacity:0;transform:translateY(60px) rotate(-7deg) scale(.92);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.9,.25,1.15)}
+#frame.in{opacity:1;transform:rotate(-1.2deg)}
+#frame figcaption{opacity:0;transition:opacity .5s .35s}
+#frame.in figcaption{opacity:1}
+#frame .ph img{transform:scale(1.12);transition:transform 1s ease .05s}
+#frame.in .ph img{transform:scale(1)}
+/* Ventanas del recorrido */
+body.tour{overflow:hidden;height:100vh;background:var(--plum)}
+.tour .win{position:fixed;top:14px;bottom:92px;left:max(14px,calc(50% - 400px));right:max(14px,calc(50% - 400px));z-index:5;border-radius:22px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:96px;box-shadow:0 30px 70px -25px #000c,0 0 0 1px #ffffff14;opacity:0;transform:translateX(115%) scale(.96);transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .6s ease;scrollbar-width:none}
+.tour .win::-webkit-scrollbar{display:none}
+.tour .win.past{transform:translateX(-115%) scale(.96)}
+.tour .win.cur{opacity:1;transform:none}
+.tour .hero{min-height:100%}
+.tour .scroll-cue{display:none}
+.tour .win:not(.night){background:var(--mist)}
+.tour .win.night{background:radial-gradient(ellipse at 50% 30%,#3b1f50,var(--plum2) 75%)}
+.tour #carta{background:#ece3f6!important}
+.band{transition:opacity .5s}
+body.merge .band{opacity:0!important}
+.tnav{position:fixed;z-index:8;left:50%;bottom:106px;transform:translate(-50%,16px);display:none;align-items:center;gap:14px;padding:6px;border-radius:40px;background:#fdfbffee;box-shadow:0 10px 30px -12px #2a183699,0 0 0 1px #e4d8f0;opacity:0;transition:opacity .6s,transform .6s}
+.tour .tnav{display:flex}
+.tnav.show{opacity:1;transform:translate(-50%,0)}
+.tbtn{height:44px;min-width:44px;border-radius:22px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--violet);font:500 17px "Cormorant Garamond",serif;padding:0 12px;transition:opacity .3s,background .3s}
+.tbtn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.tbtn:disabled{opacity:.3;cursor:default}
+.tbtn.tgo{background:var(--violet);color:#fff;padding:0 18px;white-space:nowrap}
+.tbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tdots{display:flex;gap:6px}.tdots i{width:6px;height:6px;border-radius:50%;background:var(--lilac);transition:all .3s}
+.tdots i.on{width:18px;border-radius:3px;background:var(--violet)}
+/* Carta */
+.letter{background:var(--paper);max-width:620px;margin:34px auto 0;--lp:clamp(22px,6vw,60px);padding:34px var(--lp);text-align:left;box-shadow:0 30px 70px -40px #4a2a6a80,0 0 0 1px #ebe2f4;position:relative;line-height:34px;font-size:17px}
+.letter .greet{font-size:clamp(34px,6vw,42px);color:var(--violet);line-height:68px;height:68px;margin:0 calc(-1 * var(--lp));padding:0 var(--lp);background:var(--paper);white-space:nowrap}
+.letter p{margin:0 0 34px}
+.letter .ch{opacity:0;transition:opacity .3s ease}
+.letter .ch.v,.letter.done .ch{opacity:1}
+.letter .sign{text-align:right;margin:0}
+.letter .sign > .script{display:block;font-size:clamp(30px,5vw,38px);color:var(--violet);line-height:68px;height:68px;background:var(--paper);margin:0 calc(-1 * var(--lp));padding:0 var(--lp)}
+.letter .paw{position:absolute;right:22px;top:22px;width:22px;fill:var(--lilac);opacity:.8}
+
+/* Deseo */
+.candle-box{display:grid;place-items:center;margin:30px auto 10px}
+.candle{border:0;background:none;cursor:pointer;padding:10px 30px;border-radius:12px}
+.candle:focus-visible{outline:2px solid var(--lilac)}
+.candle svg{width:90px;height:180px;overflow:visible}
+.flame{transform-origin:45px 52px;animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{50%{transform:scale(.92,1.06) rotate(1.5deg)}}
+.out .flame,.out .glow{opacity:0;transition:opacity .5s}
+.smoke{opacity:0}
+.out .smoke{animation:smoke 2.2s ease-out forwards}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+.wish{min-height:60px;font:italic 400 22px/1.4 "Cormorant Garamond",serif;color:var(--lilac);margin:6px 0 0;transition:opacity .8s}
+.sit-cat{width:64px;margin:46px auto 0;display:block;fill:none;stroke:var(--lilac);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.foot{font-size:14px;color:#a993c2;margin-top:14px;margin-bottom:70px}
+
+/* Reproductor */
+.player{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;align-items:center;gap:12px;width:290px;padding:8px 18px 8px 8px;border-radius:40px;background:#22112ddd;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#efe6f7;box-shadow:0 10px 30px -10px #0008,0 0 0 1px #ffffff14;max-width:calc(100vw - 32px);opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.player.show{opacity:1;transform:none}
+.disc{width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;background:none;display:grid;place-items:center;position:relative}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#d8c3a0 0 4px,#2a1836 5px 9px,#3d2454 10px,#1a0d22 22px),conic-gradient(from 0deg,#ffffff00,#ffffff22 10%,#ffffff00 20%,#ffffff00 50%,#ffffff22 60%,#ffffff00 70%);background-blend-mode:screen}
+.disc:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+.disc.spin::before{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.disc svg{position:absolute;width:16px;height:16px;fill:#fff;opacity:.92}
+.ptxt{flex:1;text-align:center;line-height:1.1;overflow:hidden;padding:0 4px}
+.ptxt b{display:block;font:400 25px/1.15 "Pinyon Script",cursive;color:#f6eefc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 12px #b48ee066}
+.ptxt small{display:inline-flex;align-items:center;gap:7px;margin-top:2px;font:italic 400 13px "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--lilac);white-space:nowrap}
+.ptxt small::before,.ptxt small::after{content:"";width:14px;height:1px;background:var(--gold);opacity:.7}
+.bars{display:flex;gap:2px;align-items:flex-end;height:14px;flex:none}
+.bars i{width:2px;background:var(--lilac);height:4px;border-radius:1px}
+.playing .bars i{animation:eq .9s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}.bars i:nth-child(4){animation-delay:.1s}
+@keyframes eq{50%{height:14px}}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:600px){body{font-size:16px}.player{left:16px;right:16px;width:auto}.cat-peek{width:46px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.reveal{opacity:1;transform:none}.peek{transform:translate(-50%,0)}}
+</style>
+</head>
+<body class="locked tour">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cathead" viewBox="0 0 40 36"><path d="M4 2 L13 10 Q20 8 27 10 L36 2 L35 17 Q38 24 33 30 Q27 35 20 35 Q13 35 7 30 Q2 24 5 17 Z"/></symbol>
+  <symbol id="paw" viewBox="0 0 32 32"><ellipse cx="16" cy="22" rx="7.5" ry="6.5"/><ellipse cx="6.5" cy="13" rx="3" ry="3.8"/><ellipse cx="12.5" cy="7.5" rx="3" ry="3.8"/><ellipse cx="19.5" cy="7.5" rx="3" ry="3.8"/><ellipse cx="25.5" cy="13" rx="3" ry="3.8"/></symbol>
+</svg>
+
+<div id="intro">
+  <div class="intro-in">
+    <p class="to script">Para Kiki</p>
+    <p class="sub">tienes una carta esperándote</p>
+    <button class="env" id="env" aria-label="Abrir la carta">
+      <span class="back"></span>
+      <span class="card script">Feliz cumpleaños</span>
+      <span class="front"><svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L150 112 L300 200" /></svg></span>
+      <span class="flap"></span>
+      <span class="seal"><svg viewBox="0 0 40 36"><use href="#cathead"/></svg></span>
+    </button>
+    <p class="hint">Toca el sobre para abrirlo</p>
+  </div>
+  <div class="peek" aria-hidden="true"><img src="asomo.png" alt=""></div>
+</div>
+
+<header class="band night hero win cur">
+  <div class="stars" id="stars"></div>
+  <div class="wrap">
+    <p class="feliz">Feliz cumpleaños</p>
+    <h1 class="name script">Kyara</h1>
+    <div class="eighteen" aria-label="18 años">18</div>
+    <div class="date">9 · DICIEMBRE · 2026</div>
+  </div>
+  <div class="scroll-cue">desliza</div>
+</header>
+
+<section class="band win" id="recuerdo">
+  <div class="wrap">
+    <h2 class="tw"><span class="ghost">Un recuerdo que guardo con cariño</span><span class="typed" id="typed"></span></h2>
+    <figure class="frame" id="frame">
+      <span class="tape"></span>
+      <div class="ph" id="ph">
+        <img src="foto.jpg" alt="Kiki y yo bailando juntos" id="foto">
+      </div>
+      <figcaption class="script">19 / 12 / 2025</figcaption>
+      <svg class="cat-peek" viewBox="0 0 64 40" aria-hidden="true"><path d="M8 40 Q6 18 14 12 L12 0 L22 8 Q32 5 42 8 L52 0 L50 12 Q58 18 56 40" fill="#c7b0e6"/><circle cx="24" cy="22" r="2.2" fill="#22112d"/><circle cx="40" cy="22" r="2.2" fill="#22112d"/><path d="M30 28 L32 30 L34 28" stroke="#22112d" stroke-width="1.2" fill="none"/></svg>
+    </figure>
+    <p class="photo-note rv" id="pnote">Te agradezco por haber aceptado ser mi pareja de baile, es algo que lo aprecio bastante :)</p>
+  </div>
+</section>
+
+<section class="band win" id="carta" style="background:#ece3f6">
+  <div class="wrap reveal">
+    <p class="kicker">escrita para ti</p>
+    <h2>Una carta</h2>
+    <div class="rule"><svg viewBox="0 0 32 32"><use href="#paw"/></svg></div>
+    <article class="letter">
+      <svg class="paw" viewBox="0 0 32 32" aria-hidden="true"><use href="#paw"/></svg>
+      <p class="greet script">Querida Kyara:</p>
+      <p>Hoy cumples 18 años, y con ellos empieza una nueva etapa para ti. Se te abren muchas puertas, y sé que eso a veces puede dar un poco de miedo, pero estoy seguro de que sabrás llevarlo muy bien, igual que vas a lograr todas las metas que tienes.</p>
+      <p>Te conocí cuando eras pequeña y, la verdad, nunca pensé que seguiríamos en contacto tanto tiempo. Quién diría que esa niña que conocí hoy ya tiene 18 años, y que en el futuro será una excelente abogada.</p>
+      <p>Quiero pedirte algo: aunque crezcas y vivas muchas cosas nuevas, por favor, nunca cambies. Eres una chica responsable, inteligente, linda y con un carisma único. No dejes que nada ni nadie te quite eso.</p>
+      <p>Bueno, espero de verdad que la pases increíble junto a tus seres queridos y amigos. Te mando un abrazo a la distancia.</p>
+      <p>Y ya para terminar, solo quiero que sepas que siempre voy a estar ahí para lo que necesites.</p>
+      <div class="sign">Atte.<span class="script">Jean Frank</span></div>
+    </article>
+  </div>
+</section>
+
+<section class="band night win" id="deseo">
+  <div class="wrap reveal">
+    <p class="kicker">antes de irte</p>
+    <h2>Pide un deseo</h2>
+    <div class="candle-box">
+      <button class="candle" id="candle" aria-label="Soplar la vela">
+        <svg viewBox="0 0 90 180" aria-hidden="true">
+          <defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs>
+          <circle class="glow" cx="45" cy="40" r="40" fill="url(#g)"/>
+          <path class="smoke" d="M45 50 Q40 40 46 30 Q52 20 44 8" stroke="#c7b0e6" stroke-width="1.5" fill="none"/>
+          <path class="flame" d="M45 20 Q55 36 52 46 Q49 54 45 54 Q41 54 38 46 Q35 36 45 20Z" fill="#ffd98a"/>
+          <line x1="45" y1="54" x2="45" y2="62" stroke="#2a1836" stroke-width="2"/>
+          <rect x="33" y="62" width="24" height="104" rx="3" fill="#e6d9f3"/>
+          <path d="M33 80 L57 72 M33 100 L57 92 M33 120 L57 112 M33 140 L57 132" stroke="#c7b0e6" stroke-width="5"/>
+          <ellipse cx="45" cy="168" rx="34" ry="6" fill="#d8c3a0" opacity=".7"/>
+        </svg>
+      </button>
+    </div>
+    <p class="wish" id="wish">Cierra los ojos, piensa en tu deseo y toca la vela.</p>
+    <svg class="sit-cat" viewBox="0 0 64 74" aria-hidden="true"><path d="M20 24 L16 8 L26 17 Q32 15 38 17 L48 8 L44 24 Q48 32 43 38 Q52 48 52 62 Q52 71 44 71 L20 71 Q12 71 12 62 Q12 48 21 38 Q16 32 20 24Z"/><path d="M52 64 Q64 62 61 48 Q59 42 55 44"/><path d="M27 28 h3 M34 28 h3"/></svg>
+    <p class="foot">Hecho con cariño, solo para ti.</p>
+  </div>
+</section>
+
+<nav class="tnav" id="tnav" aria-label="Secciones">
+  <button class="tbtn" id="tprev" aria-label="Anterior"><svg viewBox="0 0 16 16"><path d="M10 3 L5 8 L10 13"/></svg></button>
+  <div class="tdots" id="tdots"><i class="on"></i><i></i><i></i><i></i></div>
+  <button class="tbtn tgo" id="tnext"><span id="tlabel">Siguiente</span><svg viewBox="0 0 16 16"><path d="M6 3 L11 8 L6 13"/></svg></button>
+</nav>
+<div class="player" id="player" aria-live="polite">
+  <button class="disc" id="disc" aria-label="Reproducir canción">
+    <svg id="ico" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14Z"/></svg>
+  </button>
+  <div class="ptxt"><b id="ptitle">Those Eyes</b><small id="psub">New West</small></div>
+  <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div>
+<audio id="audio" src="cancion.mp3" loop preload="auto"></audio>
+
+<script>
+{
+  const SONG = {title:"Those Eyes", artist:"New West"};
+  const $ = id => document.getElementById(id);
+  const env = $('env'), intro = $('intro'), audio = $('audio'), player = $('player'), disc = $('disc'), ico = $('ico');
+  const PLAY = '<path d="M4 2 L14 8 L4 14Z"/>', PAUSE = '<path d="M3 2h4v12H3zM9 2h4v12H9z"/>';
+  let hasAudio = true;
+
+  $('ptitle').textContent = SONG.title;
+  if (SONG.artist) $('psub').textContent = SONG.artist;
+
+  audio.addEventListener('error', () => { hasAudio = false; });
+
+  const setPlaying = on => {
+    player.classList.toggle('playing', on);
+    disc.classList.toggle('spin', on);
+    ico.innerHTML = on ? PAUSE : PLAY;
+    disc.setAttribute('aria-label', on ? 'Pausar canción' : 'Reproducir canción');
+    
+  };
+  let faded = false;
+  const fadeIn = () => { if (faded) return; faded = true; audio.volume = 0; const t0 = performance.now(); const step = now => { const k = Math.max(0, Math.min(1, (now - t0) / 2500)); audio.volume = k; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const play = () => { if (!hasAudio) return; fadeIn(); audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); };
+  disc.addEventListener('click', () => { audio.paused ? play() : (audio.pause(), setPlaying(false)); });
+
+  env.addEventListener('click', () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open'); env.parentElement.classList.add('opened');
+    play();
+    setTimeout(() => { intro.classList.add('gone'); document.body.classList.remove('locked'); player.classList.add('show'); tnav.classList.add('show'); }, 2700);
+  });
+
+  const img = $('foto');
+  const noPhoto = () => { $('ph').innerHTML = '<div class="empty">Aquí irá la foto de nuestro baile</div>'; };
+  img.addEventListener('error', noPhoto);
+  if (img.complete && !img.naturalWidth) noPhoto();
+
+  const stars = $('stars');
+  stars.innerHTML = Array.from({length: 28}, () =>
+    `<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;animation-delay:${(Math.random()*4).toFixed(2)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('');
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const TITLE = 'Un recuerdo que guardo con cariño';
+  const typed = $('typed'), rec = $('recuerdo'), frame = $('frame'), pnote = $('pnote');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const showRest = () => { frame.classList.add('in'); setTimeout(() => pnote.classList.add('in'), 450); };
+  const startTyping = () => {
+    if (calm) { typed.textContent = TITLE; showRest(); return; }
+    typed.classList.add('on');
+    let i = 0;
+    const tick = () => {
+      typed.textContent = TITLE.slice(0, ++i);
+      if (i < TITLE.length) setTimeout(tick, TITLE[i - 1] === ' ' ? 40 : 22 + Math.random() * 15);
+      else setTimeout(() => { typed.classList.remove('on'); showRest(); }, 120);
+    };
+    setTimeout(tick, 150);
+  };
+  const recObs = new IntersectionObserver(es => { if (es[0].isIntersecting) { recObs.disconnect(); startTyping(); } }, {threshold: .3});
+  recObs.observe(rec);
+
+  const letter = document.querySelector('.letter');
+  const chars = [], pauses = new Set();
+  letter.querySelectorAll('.greet, p, .sign').forEach(block => {
+    const walk = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(n => {
+      const frag = document.createDocumentFragment();
+      for (const c of n.textContent) { const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = c; frag.appendChild(sp); chars.push(sp); }
+      n.replaceWith(frag);
+    });
+    pauses.add(chars.length);
+  });
+  let shown = 0;
+  const finish = () => { letter.classList.add('done'); shown = chars.length; };
+  const write = () => {
+    if (calm) return finish();
+    let last = performance.now(), wait = 0;
+    const step = now => {
+      if (shown >= chars.length) return;
+      const dt = Math.max(0, now - last); last = now;
+      if (wait > 0) { wait -= dt; return requestAnimationFrame(step); }
+      let n = Math.max(1, Math.round(dt / 9));
+      while (n-- > 0 && shown < chars.length) {
+        chars[shown++].classList.add('v');
+        if (pauses.has(shown)) { wait = 180; break; }
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  letter.addEventListener('click', finish);
+  const letObs = new IntersectionObserver(es => { if (es[0].isIntersecting) { letObs.disconnect(); write(); } }, {threshold: .2});
+  letObs.observe(letter);
+
+  const wins = [...document.querySelectorAll('.win')], tnav = $('tnav'), tdots = [...$('tdots').children], tprev = $('tprev'), tnext = $('tnext');
+  let w = 0;
+  const showWin = i => {
+    w = Math.max(0, Math.min(wins.length - 1, i));
+    wins.forEach((el, k) => { el.classList.toggle('cur', k === w); el.classList.toggle('past', k < w); });
+    tdots.forEach((d, k) => d.classList.toggle('on', k === w));
+    tprev.disabled = w === 0;
+    $('tlabel').textContent = w === wins.length - 1 ? 'Ver todo junto' : 'Siguiente';
+  };
+  const endTour = () => {
+    document.body.classList.add('merge');
+    setTimeout(() => {
+      document.body.classList.remove('tour');
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => document.body.classList.remove('merge'));
+    }, 500);
+  };
+  const touring = () => document.body.classList.contains('tour') && !document.body.classList.contains('locked');
+  tnext.addEventListener('click', () => w === wins.length - 1 ? endTour() : showWin(w + 1));
+  tprev.addEventListener('click', () => showWin(w - 1));
+  document.addEventListener('keydown', e => { if (!touring()) return; if (e.key === 'ArrowRight') showWin(w + 1); if (e.key === 'ArrowLeft') showWin(w - 1); });
+  let tx = 0, ty = 0;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+  document.addEventListener('touchend', e => {
+    if (!touring()) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) showWin(dx < 0 ? w + 1 : w - 1);
+  }, {passive: true});
+  showWin(0);
+
+  const candle = $('candle'), wish = $('wish');
+  candle.addEventListener('click', () => {
+    if (candle.classList.contains('out')) {
+      candle.classList.remove('out');
+      wish.textContent = 'Cierra los ojos, piensa en tu deseo y toca la vela.';
+      candle.setAttribute('aria-label', 'Soplar la vela');
+      return;
+    }
+    candle.classList.add('out');
+    candle.setAttribute('aria-label', 'Encender la vela otra vez');
+    wish.style.opacity = 0;
+    setTimeout(() => { wish.textContent = 'Que se cumpla todo lo que deseaste, Kiki. Feliz cumpleaños número 18.'; wish.style.opacity = 1; }, 600);
+  });
+}
+</script>
+</body>
+</html>
